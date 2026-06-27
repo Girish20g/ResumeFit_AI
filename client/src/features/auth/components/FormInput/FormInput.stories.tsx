@@ -34,13 +34,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// Wrapper component to manage state
-function FormInputWrapper(args: any) {
-  const [value, setValue] = useState('');
-  return <FormInput {...args} value={value} onChange={(e) => setValue(e.target.value)} />;
-}
-
 export const EmailInput: Story = {
+  args: {
+    type: 'email',
+    label: 'Email Address',
+    placeholder: 'Enter your email',
+    name: 'email',
+    value: '',
+    onChange: () => undefined,
+  },
   render: (args) => {
     const [value, setValue] = useState('');
     return (
@@ -58,6 +60,14 @@ export const EmailInput: Story = {
 };
 
 export const PasswordInput: Story = {
+  args: {
+    type: 'password',
+    label: 'Password',
+    placeholder: 'Enter your password',
+    name: 'password',
+    value: '',
+    onChange: () => undefined,
+  },
   render: (args) => {
     const [value, setValue] = useState('');
     return (
@@ -75,6 +85,14 @@ export const PasswordInput: Story = {
 };
 
 export const TextInput: Story = {
+  args: {
+    type: 'text',
+    label: 'Full Name',
+    placeholder: 'Enter your full name',
+    name: 'fullname',
+    value: '',
+    onChange: () => undefined,
+  },
   render: (args) => {
     const [value, setValue] = useState('');
     return (
@@ -92,6 +110,15 @@ export const TextInput: Story = {
 };
 
 export const WithError: Story = {
+  args: {
+    type: 'email',
+    label: 'Email Address',
+    placeholder: 'Enter your email',
+    name: 'email',
+    value: '',
+    onChange: () => undefined,
+    error: 'Please enter a valid email address',
+  },
   render: (args) => {
     const [value, setValue] = useState('invalid-email');
     return (
@@ -110,6 +137,15 @@ export const WithError: Story = {
 };
 
 export const Disabled: Story = {
+  args: {
+    type: 'text',
+    label: 'Disabled Field',
+    placeholder: 'This field is disabled',
+    name: 'disabled',
+    value: '',
+    onChange: () => undefined,
+    disabled: true,
+  },
   render: (args) => {
     const [value, setValue] = useState('pre-filled');
     return (
@@ -128,6 +164,14 @@ export const Disabled: Story = {
 };
 
 export const PasswordWithToggle: Story = {
+  args: {
+    type: 'password',
+    label: 'Confirm Password',
+    placeholder: 'Re-enter your password',
+    name: 'confirmPassword',
+    value: '',
+    onChange: () => undefined,
+  },
   render: (args) => {
     const [value, setValue] = useState('securePassword123');
     return (

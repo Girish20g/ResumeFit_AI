@@ -22,6 +22,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const LoginForm: Story = {
+  args: {
+    children: <></>,
+    title: 'Welcome Back',
+    subtitle: 'Sign in to your account',
+    onSubmit: (e) => e.preventDefault(),
+    footerText: (
+      <p>
+        Don't have an account? <a href="#signup">Sign up</a>
+      </p>
+    ),
+  },
   render: (args) => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -68,6 +79,17 @@ export const LoginForm: Story = {
 };
 
 export const RegisterForm: Story = {
+  args: {
+    children: <></>,
+    title: 'Create Account',
+    subtitle: 'Join us today',
+    onSubmit: (e) => e.preventDefault(),
+    footerText: (
+      <p>
+        Already have an account? <a href="#login">Sign in</a>
+      </p>
+    ),
+  },
   render: (args) => {
     const [fullName, setFullName] = useState('');
     const [email, setEmail] = useState('');

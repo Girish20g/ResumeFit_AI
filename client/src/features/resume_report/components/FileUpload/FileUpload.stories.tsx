@@ -47,10 +47,23 @@ function FileUploadWrapper(args: any) {
 }
 
 export const Default: Story = {
+  args: {
+    label: 'Upload Resume',
+    name: 'resume',
+    onFileChange: () => undefined,
+    hint: 'Supported formats: PDF, DOC, DOCX',
+  },
   render: (args) => <FileUploadWrapper {...args} label="Upload Resume" name="resume" hint="Supported formats: PDF, DOC, DOCX" />,
 };
 
 export const WithError: Story = {
+  args: {
+    label: 'Upload Resume',
+    name: 'resume',
+    onFileChange: () => undefined,
+    error: 'Invalid file format. Please upload a PDF file.',
+    hint: 'Only PDF files are supported',
+  },
   render: (args) => (
     <FileUploadWrapper
       {...args}
@@ -63,6 +76,13 @@ export const WithError: Story = {
 };
 
 export const Disabled: Story = {
+  args: {
+    label: 'Upload Resume',
+    name: 'resume',
+    onFileChange: () => undefined,
+    disabled: true,
+    hint: 'File upload is currently disabled',
+  },
   render: (args) => (
     <FileUploadWrapper
       {...args}
@@ -75,6 +95,12 @@ export const Disabled: Story = {
 };
 
 export const WithFileSelected: Story = {
+  args: {
+    label: 'Upload Resume',
+    name: 'resume',
+    onFileChange: () => undefined,
+    hint: 'Click to replace the file or drag a new one',
+  },
   render: (args) => {
     const [selectedFile, setSelectedFile] = useState<File | null>(
       new File(['pdf content'], 'my-resume.pdf', { type: 'application/pdf' })
